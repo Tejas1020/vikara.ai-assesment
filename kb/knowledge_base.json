@@ -1,0 +1,108 @@
+[
+  {
+    "id": "ISSUE-101",
+    "title": "Checkout error 500 on mobile",
+    "category": "Bug",
+    "symptoms": ["500 error", "mobile", "checkout", "payment"],
+    "recommended_action": "Escalate to payments team; link incident INC-2023-09-10"
+  },
+  {
+    "id": "ISSUE-102",
+    "title": "User unable to login with correct credentials",
+    "category": "Login",
+    "symptoms": ["login", "authentication", "credentials", "password"],
+    "recommended_action": "Check account lockout status; verify email confirmation; escalate to auth team if persistent"
+  },
+  {
+    "id": "ISSUE-103",
+    "title": "Slow page load times on dashboard",
+    "category": "Performance",
+    "symptoms": ["slow", "loading", "dashboard", "timeout"],
+    "recommended_action": "Check user's browser cache; verify network connection; escalate to performance team if widespread"
+  },
+  {
+    "id": "ISSUE-104",
+    "title": "Billing invoice shows incorrect amount",
+    "category": "Billing",
+    "symptoms": ["invoice", "billing", "payment", "charge", "amount"],
+    "recommended_action": "Review billing history; check for prorations or refunds; escalate to billing team with transaction ID"
+  },
+  {
+    "id": "ISSUE-105",
+    "title": "How to reset password",
+    "category": "Question/How-To",
+    "symptoms": ["password", "reset", "forgot", "how to"],
+    "recommended_action": "Send password reset link; provide instructions: Settings > Security > Reset Password"
+  },
+  {
+    "id": "ISSUE-106",
+    "title": "API rate limit exceeded error",
+    "category": "Bug",
+    "symptoms": ["rate limit", "429", "api", "throttle"],
+    "recommended_action": "Check API usage dashboard; suggest upgrading plan or implementing backoff; escalate if legitimate high usage"
+  },
+  {
+    "id": "ISSUE-107",
+    "title": "Email notifications not being received",
+    "category": "Bug",
+    "symptoms": ["email", "notification", "not receiving", "spam"],
+    "recommended_action": "Check spam folder; verify email address; test email delivery; escalate to email service team"
+  },
+  {
+    "id": "ISSUE-108",
+    "title": "How to export data to CSV",
+    "category": "Question/How-To",
+    "symptoms": ["export", "csv", "download", "data", "how"],
+    "recommended_action": "Provide instructions: Reports > Export > CSV format; link to documentation KB-EXPORT-001"
+  },
+  {
+    "id": "ISSUE-109",
+    "title": "Subscription renewal failed",
+    "category": "Billing",
+    "symptoms": ["subscription", "renewal", "payment failed", "card"],
+    "recommended_action": "Check payment method expiration; verify card details; suggest updating payment method; escalate if card valid"
+  },
+  {
+    "id": "ISSUE-110",
+    "title": "Two-factor authentication setup not working",
+    "category": "Login",
+    "symptoms": ["2fa", "two factor", "authentication", "setup", "qr code"],
+    "recommended_action": "Verify app compatibility; check time sync; provide manual entry code; escalate to security team"
+  },
+  {
+    "id": "ISSUE-111",
+    "title": "Dashboard crashes on Safari browser",
+    "category": "Bug",
+    "symptoms": ["crash", "safari", "browser", "dashboard", "error"],
+    "recommended_action": "Check Safari version; suggest updating browser; collect console logs; escalate to frontend team"
+  },
+  {
+    "id": "ISSUE-112",
+    "title": "How to add team members",
+    "category": "Question/How-To",
+    "symptoms": ["team", "members", "add", "invite", "how"],
+    "recommended_action": "Provide instructions: Settings > Team > Invite Members; link to team management guide"
+  },
+  {
+    "id": "ISSUE-113",
+    "title": "Data export contains incorrect information",
+    "category": "Bug",
+    "symptoms": ["export", "data", "incorrect", "wrong", "csv"],
+    "recommended_action": "Request sample of incorrect data; verify export query; escalate to data team with ticket details"
+  },
+  {
+    "id": "ISSUE-114",
+    "title": "Account locked after multiple failed login attempts",
+    "category": "Login",
+    "symptoms": ["locked", "account", "login attempts", "security"],
+    "recommended_action": "Verify account lockout policy; unlock account after identity verification; reset password if needed"
+  },
+  {
+    "id": "ISSUE-115",
+    "title": "Monthly report generation taking too long",
+    "category": "Performance",
+    "symptoms": ["report", "slow", "generation", "timeout", "monthly"],
+    "recommended_action": "Check report date range; suggest narrowing scope; escalate to data engineering team for optimization"
+  }
+]
+

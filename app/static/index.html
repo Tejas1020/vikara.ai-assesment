@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Support Ticket Triage Agent</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Oxygen, Ubuntu, Cantarell, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+      }
+
+      .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+      }
+
+      .header h1 {
+        font-size: 28px;
+        margin-bottom: 10px;
+      }
+
+      .header p {
+        opacity: 0.9;
+        font-size: 14px;
+      }
+
+      .content {
+        padding: 30px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #333;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 150px;
+        padding: 12px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: inherit;
+        resize: vertical;
+        transition: border-color 0.3s;
+      }
+
+      textarea:focus {
+        outline: none;
+        border-color: #667eea;
+      }
+
+      button {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        padding: 14px 28px;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        width: 100%;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+      }
+
+      button:active {
+        transform: translateY(0);
+      }
+
+      button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .loading {
+        text-align: center;
+        padding: 20px;
+        color: #667eea;
+      }
+
+      .result {
+        margin-top: 30px;
+        padding: 20px;
+        background: #f8f9fa;
+        border-radius: 8px;
+        border-left: 4px solid #667eea;
+      }
+
+      .result h2 {
+        font-size: 20px;
+        margin-bottom: 20px;
+        color: #333;
+      }
+
+      .result-item {
+        margin-bottom: 15px;
+      }
+
+      .result-label {
+        font-weight: 600;
+        color: #666;
+        margin-bottom: 5px;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .result-value {
+        color: #333;
+        font-size: 16px;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-right: 8px;
+      }
+
+      .badge-category {
+        background: #e3f2fd;
+        color: #1976d2;
+      }
+
+      .badge-severity-low {
+        background: #e8f5e9;
+        color: #388e3c;
+      }
+
+      .badge-severity-medium {
+        background: #fff3e0;
+        color: #f57c00;
+      }
+
+      .badge-severity-high {
+        background: #fce4ec;
+        color: #c2185b;
+      }
+
+      .badge-severity-critical {
+        background: #ffebee;
+        color: #d32f2f;
+      }
+
+      .badge-known {
+        background: #e8f5e9;
+        color: #388e3c;
+      }
+
+      .badge-new {
+        background: #fff3e0;
+        color: #f57c00;
+      }
+
+      .related-issues {
+        margin-top: 10px;
+      }
+
+      .related-issue {
+        padding: 10px;
+        background: white;
+        border-radius: 6px;
+        margin-bottom: 8px;
+        border-left: 3px solid #667eea;
+      }
+
+      .related-issue-title {
+        font-weight: 600;
+        color: #333;
+      }
+
+      .related-issue-id {
+        font-size: 12px;
+        color: #666;
+        margin-top: 4px;
+      }
+
+      .error {
+        background: #ffebee;
+        color: #c62828;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 20px;
+        border-left: 4px solid #c62828;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🎫 Support Ticket Triage Agent</h1>
+        <p>AI-powered ticket analysis and routing</p>
+      </div>
+
+      <div class="content">
+        <form id="triageForm">
+          <div class="form-group">
+            <label for="description">Ticket Description</label>
+            <textarea
+              id="description"
+              name="description"
+              placeholder="Enter the support ticket description here...&#10;&#10;Example: Checkout keeps failing with error 500 on mobile."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" id="submitBtn">Triage Ticket</button>
+        </form>
+
+        <div id="loading" class="loading" style="display: none">
+          <p>Analyzing ticket...</p>
+        </div>
+
+        <div id="error" class="error" style="display: none"></div>
+
+        <div id="result" class="result" style="display: none">
+          <h2>Triage Results</h2>
+
+          <div class="result-item">
+            <div class="result-label">Summary</div>
+            <div class="result-value" id="summary"></div>
+          </div>
+
+          <div class="result-item">
+            <div class="result-label">Category</div>
+            <div class="result-value">
+              <span class="badge badge-category" id="category"></span>
+            </div>
+          </div>
+
+          <div class="result-item">
+            <div class="result-label">Severity</div>
+            <div class="result-value">
+              <span class="badge" id="severity"></span>
+            </div>
+          </div>
+
+          <div class="result-item">
+            <div class="result-label">Issue Type</div>
+            <div class="result-value">
+              <span class="badge" id="issueType"></span>
+            </div>
+          </div>
+
+          <div
+            class="result-item"
+            id="relatedIssuesContainer"
+            style="display: none"
+          >
+            <div class="result-label">Related Issues</div>
+            <div class="related-issues" id="relatedIssues"></div>
+          </div>
+
+          <div class="result-item">
+            <div class="result-label">Recommended Next Action</div>
+            <div class="result-value" id="nextAction"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById("triageForm");
+      const submitBtn = document.getElementById("submitBtn");
+      const loading = document.getElementById("loading");
+      const result = document.getElementById("result");
+      const error = document.getElementById("error");
+
+      // Get API URL (default to same origin)
+      const API_URL = window.location.origin;
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const description = document.getElementById("description").value.trim();
+
+        if (!description) {
+          showError("Please enter a ticket description");
+          return;
+        }
+
+        // Show loading, hide results and errors
+        loading.style.display = "block";
+        result.style.display = "none";
+        error.style.display = "none";
+        submitBtn.disabled = true;
+
+        try {
+          const response = await fetch(`${API_URL}/triage`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ description }),
+          });
+
+          if (!response.ok) {
+            const errorData = await response
+              .json()
+              .catch(() => ({ detail: "Unknown error" }));
+            throw new Error(errorData.detail || `HTTP ${response.status}`);
+          }
+
+          const data = await response.json();
+          displayResult(data);
+        } catch (err) {
+          showError(
+            err.message || "An error occurred while triaging the ticket"
+          );
+        } finally {
+          loading.style.display = "none";
+          submitBtn.disabled = false;
+        }
+      });
+
+      function displayResult(data) {
+        // Set summary
+        document.getElementById("summary").textContent = data.summary;
+
+        // Set category
+        document.getElementById("category").textContent = data.category;
+
+        // Set severity with appropriate badge class
+        const severityBadge = document.getElementById("severity");
+        severityBadge.textContent = data.severity;
+        severityBadge.className =
+          "badge badge-severity-" + data.severity.toLowerCase();
+
+        // Set issue type
+        const issueTypeBadge = document.getElementById("issueType");
+        issueTypeBadge.textContent = data.is_known_issue
+          ? "Known Issue"
+          : "New Issue";
+        issueTypeBadge.className =
+          "badge " + (data.is_known_issue ? "badge-known" : "badge-new");
+
+        // Set related issues
+        const relatedIssuesContainer = document.getElementById(
+          "relatedIssuesContainer"
+        );
+        const relatedIssues = document.getElementById("relatedIssues");
+
+        if (data.related_issues && data.related_issues.length > 0) {
+          relatedIssuesContainer.style.display = "block";
+          relatedIssues.innerHTML = data.related_issues
+            .map(
+              (issue) => `
+                    <div class="related-issue">
+                        <div class="related-issue-title">${issue.title}</div>
+                        <div class="related-issue-id">${
+                          issue.id
+                        } (Similarity: ${(issue.similarity_score * 100).toFixed(
+                1
+              )}%)</div>
+                    </div>
+                `
+            )
+            .join("");
+        } else {
+          relatedIssuesContainer.style.display = "none";
+        }
+
+        // Set next action
+        document.getElementById("nextAction").textContent = data.next_action;
+
+        // Show result
+        result.style.display = "block";
+        result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function showError(message) {
+        error.textContent = message;
+        error.style.display = "block";
+        error.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    </script>
+  </body>
+</html>
